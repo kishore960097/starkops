@@ -63,27 +63,33 @@ All API paths below (except `/health`) are prefixed with `/api`.
 **Requirements:** Git, Node.js (20 or newer recommended), npm, and an optional MongoDB instance (in-memory MongoDB starts automatically in development if local port `27017` is not running).
 
 1. **Clone the repository:**
+
    ```powershell
    git clone https://github.com/kishore960097/starkops.git
    cd starkops
    ```
 
 2. **Install all root, client, and server dependencies:**
+
    ```powershell
    npm run install:all
    ```
 
 3. **Configure environment variables:**
+
    ```powershell
    Copy-Item server\.env.example server\.env
    Copy-Item client\.env.example client\.env
    ```
+
    Fill `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `server/.env` (for local development, `client/.env` defaults to `VITE_API_URL=/api` and `VITE_SOCKET_URL=/` using the Vite proxy).
 
 4. **Reset / seed the single-admin database:**
+
    ```powershell
    npm run db:reset
    ```
+
    This clears all collections (`services`, `healthchecks`, `incidents`, `alerts`, `activitylogs`) and upserts the single configured admin user.
 
 ---
